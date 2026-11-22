@@ -9,6 +9,43 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
+/*栈溢出钩子：configCHECK_FOR_STACK_OVERFLOW == 2 时启用。
+ *任务切换时检查栈末尾填充图案（0xA5A5A5A5）是否被破坏、栈指针是否越界。
+ *触发说明某个任务栈给小了。
+ *调试时在这里下断点，看 pcTaskName 就知道是谁溢出的。
+ */
+void vApplicationStackOverflowHook(TaskHandle_t xTask,char *pcTaskName)
+{
+	(void)xTask;
+	(void)pcTaskName;
+	
+	taskDISABLE_INTERRUPTS();
+	for(;;)
+	{
+	}
+}
+/*动态分配失败钩子*/
+void vApplicationMallocFailedHook( void )
+{
+    taskDISABLE_INTERRUPTS();
+    for( ;; )
+    {
+    }
+}
+
+/*断言失败钩子*/
+void vAssertCalled( const char * pcFile, unsigned long ulLine )
+{
+    ( void ) pcFile;
+    ( void ) ulLine;
+
+    taskDISABLE_INTERRUPTS();
+    for( ;; )
+    {
+    }
+}
+
+
 int16_t Temp;
 
 void Task_Temp(void *param)
@@ -107,9 +144,9 @@ int main(void)
 	OLED_ShowString(3,1,"SPO2:");
 	OLED_ShowString(4,1,"Temp:");
 	
-	xTaskCreate(Task_Temp, "Temp", 256, NULL, 3, NULL);
-	xTaskCreate(Task_Max,  "Max",  256, NULL, 2, NULL);
-	xTaskCreate(Task_Send, "Send", 256, NULL, 1, NULL);
+	if( xTaskCreate(Task_Temp, "Temp", 256, NULL, 3, NULL) != pdPASS ) { vAssertCalled(__FILE__, __LINE__); }
+	if( xTaskCreate(Task_Max,  "Max",  256, NULL, 2, NULL) != pdPASS ) { vAssertCalled(__FILE__, __LINE__); }
+	if( xTaskCreate(Task_Send, "Send", 256, NULL, 1, NULL) != pdPASS ) { vAssertCalled(__FILE__, __LINE__); }
 	
 	vTaskStartScheduler();
 	while(1){}

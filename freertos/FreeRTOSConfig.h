@@ -44,11 +44,9 @@
 #define configUSE_TICK_HOOK			0
 #define configCPU_CLOCK_HZ			( ( unsigned long ) 72000000 )
 #define configTICK_RATE_HZ			( ( TickType_t ) 1000 )
-#define configMAX_PRIORITIES		( 5 )
 #define configMINIMAL_STACK_SIZE	( ( unsigned short ) 128 )
 #define configTOTAL_HEAP_SIZE		( ( size_t ) ( 17 * 1024 ) )
 #define configMAX_TASK_NAME_LEN		( 16 )
-#define configUSE_TRACE_FACILITY	0
 #define configUSE_16_BIT_TICKS		0
 #define configIDLE_SHOULD_YIELD		1
 
@@ -86,6 +84,17 @@ NVIC value of 255. */
 #define xPortPendSVHandler PendSV_Handler
 #define vPortSVCHandler SVC_Handler
 #define xPortSysTickHandler SysTick_Handler
+
+#define configCHECK_FOR_STACK_OVERFLOW       2
+#define configUSE_MALLOC_FAILED_HOOK         1
+#define configUSE_TRACE_FACILITY             1
+#define configUSE_MUTEXES                    1
+#define INCLUDE_uxTaskGetStackHighWaterMark  1
+#define configMAX_PRIORITIES                 ( 8 )
+
+extern void vAssertCalled( const char *pcFile, unsigned long ulLine );
+#define configASSERT( x ) \
+    do { if( ( x ) == 0 ) { vAssertCalled( __FILE__, __LINE__ ); } } while( 0 )
 
 #endif /* FREERTOS_CONFIG_H */
 
