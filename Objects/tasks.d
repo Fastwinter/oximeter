@@ -14,3 +14,4 @@
 .\objects\tasks.o: .\freertos\inc\list.h
 .\objects\tasks.o: .\freertos\inc\timers.h
 .\objects\tasks.o: .\freertos\inc\stack_macros.h
+.\objects\tasks.o: D:\Keil5\ARM\ARMCC\Bin\..\include\stdio.h
