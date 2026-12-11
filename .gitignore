@@ -1,0 +1,13 @@
+# Keil MDK 构建产物
+Objects/
+Listings/
+*.uvguix.*
+build_verify.log
+build_out.log
+
+# 编译日志
+build_log.txt
+
+# 调试临时文件
+*.bak
+*.tmp

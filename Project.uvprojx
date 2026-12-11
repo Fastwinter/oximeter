@@ -337,7 +337,7 @@
               <MiscControls></MiscControls>
               <Define>USE_STDPERIPH_DRIVER</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Start;.\Library;.\User;.\System;.\Hardware;.\freertos\inc;.\freertos\port;.\freertos\src;.\freertos</IncludePath>
+              <IncludePath>.\Start;.\Library;.\User;.\System;.\Hardware;.\App;.\freertos\inc;.\freertos\port;.\freertos\src;.\freertos</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -755,6 +755,36 @@
               <FileName>stm32f10x_it.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\User\stm32f10x_it.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App</GroupName>
+          <Files>
+            <File>
+              <FileName>App.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\App\App.c</FilePath>
+            </File>
+            <File>
+              <FileName>App.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\App\App.h</FilePath>
+            </File>
+            <File>
+              <FileName>AppConfig.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\App\AppConfig.h</FilePath>
+            </File>
+            <File>
+              <FileName>Vitals.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\App\Vitals.c</FilePath>
+            </File>
+            <File>
+              <FileName>Vitals.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\App\Vitals.h</FilePath>
             </File>
           </Files>
         </Group>

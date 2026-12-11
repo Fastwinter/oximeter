@@ -77,3 +77,18 @@ uint8_t MyI2C_ReceiveAck(void){
 	MyI2C_W_SCL(0);
 	return AckBit;
 }
+
+/*
+ * 总线恢复：如果从机在传输中途掉电/复位，可能一直把 SDA 拉低，
+ * 此时主机发 9 个 SCL 脉冲让它把剩余字节吐完，再补一个 Stop。
+ * 只在初始化探测失败时调用，正常路径不会走到这里。
+ */
+void MyI2C_Recover(void){
+	uint8_t i;
+	MyI2C_W_SDA(1);
+	for(i=0;i<9;i++){
+		MyI2C_W_SCL(1);
+		MyI2C_W_SCL(0);
+	}
+	MyI2C_Stop();
+}

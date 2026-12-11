@@ -45,7 +45,7 @@
 #define configCPU_CLOCK_HZ			( ( unsigned long ) 72000000 )
 #define configTICK_RATE_HZ			( ( TickType_t ) 1000 )
 #define configMINIMAL_STACK_SIZE	( ( unsigned short ) 128 )
-#define configTOTAL_HEAP_SIZE		( ( size_t ) ( 6 * 1024 ) )
+#define configTOTAL_HEAP_SIZE		( ( size_t ) ( 10 * 1024 ) )
 #define configMAX_TASK_NAME_LEN		( 16 )
 #define configUSE_16_BIT_TICKS		0
 #define configIDLE_SHOULD_YIELD		1
@@ -66,8 +66,12 @@ to exclude the API function. */
 (lowest) to 0 (1?) (highest). */
 #define configKERNEL_INTERRUPT_PRIORITY 		255
 /* !!!! configMAX_SYSCALL_INTERRUPT_PRIORITY must not be set to zero !!!!
-See http://www.FreeRTOS.org/RTOS-Cortex-M3-M4.html. */
-#define configMAX_SYSCALL_INTERRUPT_PRIORITY 	191 /* equivalent to 0xb0, or priority 11. */
+See http://www.FreeRTOS.org/RTOS-Cortex-M3-M4.html.
+STM32F103 只有 4 位优先级（高 4 位有效），这里必须写 0xB0（176），
+低 4 位为 0；写 0xBF（191）会让 xPortStartScheduler() 里的
+configASSERT( ( configMAX_SYSCALL_INTERRUPT_PRIORITY & ~ucMaxPriorityValue ) == 0 )
+失败，调度器根本启动不了。 */
+#define configMAX_SYSCALL_INTERRUPT_PRIORITY 	0xB0 /* 176，等价于优先级 11 */
 
 
 /* This is the value being used as per the ST library which permits 16
@@ -82,7 +86,8 @@ NVIC value of 255. */
 #define vPortSVCHandler SVC_Handler
 #define xPortSysTickHandler SysTick_Handler
 
-#define configUSE_STATS_FORMATTING_FUNCTIONS 1
+/* 调试用：vTaskList 会拉入 printf，量产用不到，设为 0 省 Flash */
+#define configUSE_STATS_FORMATTING_FUNCTIONS 0
 #define configCHECK_FOR_STACK_OVERFLOW       2
 #define configUSE_MALLOC_FAILED_HOOK         1
 #define configUSE_TRACE_FACILITY             1
